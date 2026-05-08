@@ -1,0 +1,35 @@
+<!-- app/views/shared/_navbar.html.erb -->
+<nav class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 py-4">
+    <div class="flex justify-between items-center">
+      
+      <!-- Logo / Nombre -->
+      <div class="flex items-center gap-3">
+        <%= link_to root_path, class: "flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-white hover:text-blue-600" do %>
+          🔥 HabitTracker
+        <% end %>
+      </div>
+
+      <!-- Menú de usuario -->
+      <div class="flex items-center gap-6">
+        <% if user_signed_in? %>
+          <div class="flex items-center gap-4">
+            <span class="text-sm text-gray-600 dark:text-gray-400">
+              Hola, <strong><%= current_user.email.split('@').first.capitalize %></strong>
+            </span>
+            
+            <%= button_to "Cerrar Sesión", 
+              destroy_user_session_path, 
+              method: :delete,
+              data: { 
+                turbo_confirm: "¿Estás seguro de que deseas cerrar sesión?" 
+              },
+              class: "btn-secondary text-sm font-medium" %>
+          </div>
+        <% else %>
+          <%= link_to "Iniciar Sesión", new_user_session_path, class: "btn-primary text-sm" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
